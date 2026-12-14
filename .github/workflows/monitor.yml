@@ -31,7 +31,9 @@ jobs:
 
       - name: Run internship monitor
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          EMAIL_USER: ${{ secrets.EMAIL_USER }}
+          EMAIL_PASS: ${{ secrets.EMAIL_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: python monitor.py
 
       - name: Commit updated seen.json if new matches were found

@@ -1,6 +1,6 @@
 # VTU Internyet Internship Monitor
 
-A lightweight GitHub Actions cron job that checks [VTU Internyet](https://vtu.internyet.in/internships?internshipType=Free&internshipMode=Remote) every 30 minutes and sends a Discord alert whenever a new internship matches **all** of your criteria:
+A lightweight GitHub Actions cron job that checks [VTU Internyet](https://vtu.internyet.in/internships?internshipType=Free&internshipMode=Remote) every 30 minutes and sends an email alert whenever a new internship matches **all** of your criteria:
 
 - **Fee:** Free only (`Free`, `₹0`, `Rs. 0`) — excludes all paid listings
 - **Mode:** Remote / Online / Work from Home only — excludes onsite and hybrid roles
@@ -15,29 +15,28 @@ Because it talks directly to the JSON API, it requires only `requests` — no he
 
 ## Setup Instructions
 
-### 1. Create a Discord Webhook
-1. Open your Discord server and go to **Edit Channel** (gear icon) on the channel where you want alerts.
-2. Go to **Integrations → Webhooks → New Webhook**.
-3. Copy the **Webhook URL**.
+### 1. Create a Gmail App Password
+1. Go to your Google Account → **Security** → enable **2-Step Verification** (if not already enabled).
+2. Open [App Passwords](https://myaccount.google.com/apppasswords), create one named `VTU Monitor`, and copy the 16-character password.
 
 ### 2. Push This Repository to GitHub
 Create a new GitHub repository (public or private) and push all files in this folder, keeping `.github/workflows/monitor.yml` intact.
 
-### 3. Add the `DISCORD_WEBHOOK` Secret
-1. In your GitHub repository, open **Settings → Secrets and variables → Actions**.
-2. Click **New repository secret**.
-3. Set **Name** to `DISCORD_WEBHOOK`.
-4. Paste your Discord Webhook URL into **Secret** and click **Add secret**.
+### 3. Add GitHub Secrets
+In your GitHub repository, open **Settings → Secrets and variables → Actions** and add:
+- `EMAIL_USER`: your Gmail address (e.g., `you@gmail.com`)
+- `EMAIL_PASS`: the 16-character Gmail App Password
+- `EMAIL_TO` *(optional)*: recipient email address (defaults to `EMAIL_USER` if not set)
 
 ### 4. Test Manually
 1. Go to the **Actions** tab in your repository.
 2. Select **Monitor VTU Internyet Internships** in the left sidebar.
 3. Click **Run workflow → Run workflow**.
-4. If matching internships exist and are not yet in `seen.json`, you will receive Discord embeds and the workflow will commit the updated `seen.json` back to the repo.
+4. If matching internships exist and are not yet in `seen.json`, you will receive an email digest and the workflow will commit the updated `seen.json` back to the repo.
 
 ## Local Dry Run
 
-To test fetching and filtering locally without sending Discord alerts or modifying `seen.json`:
+To test fetching and filtering locally without sending emails or modifying `seen.json`:
 
 ```bash
 pip install -r requirements.txt
