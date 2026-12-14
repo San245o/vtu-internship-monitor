@@ -2,7 +2,7 @@ name: Monitor VTU Internyet Internships
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
